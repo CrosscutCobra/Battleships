@@ -1,3 +1,22 @@
+
+class bcolors:
+    HEADER = '\033[95m'
+    OKBLUE = '\033[94m'
+    OKCYAN = '\033[96m'
+    OKGREEN = '\033[92m'
+    WARNING = '\033[93m'
+    FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+    UNDERLINE = '\033[4m'
+
+class symbols:
+    SHIP = "🚢"
+    MISS = "✖️"
+    EMPTY = "🟦"
+
+
+
 def displayBoard():
     r = 0
     while r < 10:
@@ -11,30 +30,12 @@ def displayBoard():
 def getRow():
     numrow = -1
     while numrow == -1:
-        row = input("Enter a row letter (A - J) ")
-        row = row.lower()
-        if row == chr(97):
-            return 0
-        elif row == chr(98):
-            return 1
-        elif row == chr(99):
-            return 2
-        elif row == chr(100):
-            return 3
-        elif row == chr(102):
-            return 4
-        elif row == chr(103):
-            return 5
-        elif row == chr(104):
-            return 6
-        elif row == chr(105):
-            return 7
-        elif row == chr(106):
-            return 8
-        elif row == chr(107):
-            return 9
+        row = input(bcolors.OKGREEN + "Enter a row letter (A - J) " + bcolors.ENDC)
+        row = ord(row.lower())
+        if row >= 97 and row <= 107:
+            return row - 97
         else:
-            print("Error: Must be a letter from A to J")
+            print(bcolors.FAIL + "Error: Must be a letter from A to J" + bcolors.ENDC)
 
 def getColumn():
     colvalid = False
@@ -50,8 +51,11 @@ def getColumn():
 def checkTarget(r, c):
     if board[r][c] == "S":
         board[r][c] = "H"
+        return True
     elif board[r][c] == " ":
         board[r][c] = "M"
+    
+    return False
 
 board = [["S", "S", " ", "S", " ", " ", "S", "S", "S", "S"],
          [" ", " ", " ", "S", " ", " ", " ", " ", " ", " "],
@@ -64,11 +68,19 @@ board = [["S", "S", " ", "S", " ", " ", "S", "S", "S", "S"],
 	     [" ", " ", " ", " ", " ", " ", " ", " ", " ", " "],
 	     [" ", " ", " ", " ", "S", "S", "S", "S", "S", "S"]]
 
-attempts = 5
+remainingAttempts = 5
+score = 0
 
-while attempts > 0:
+while remainingAttempts > 0:
+    print("\033[H\033[J", end="")
+    displayBoard()
+
     rowSelected = getRow()
     colSelected = getColumn()
-    checkTarget(rowSelected, colSelected)
-    displayBoard()
-    attempts = attempts - 1
+    hit = checkTarget(rowSelected, colSelected)
+    if hit:
+        score = score + 1 
+    remainingAttempts = remainingAttempts - 1
+    
+
+print(f"\n Your Score: {score}!")
