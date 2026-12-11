@@ -64,8 +64,11 @@ board = [["S", "S", " ", "S", " ", " ", "S", "S", "S", "S"],
 	     [" ", " ", " ", " ", " ", " ", " ", " ", " ", " "],
 	     [" ", " ", " ", " ", "S", "S", "S", "S", "S", "S"]]
 
-attempts = 20
-rowSelected = getRow()
-colSelected = getColumn()
-checkTarget(rowSelected, colSelected)
-displayBoard()
+attempts = 5
+
+while attempts > 0:
+    rowSelected = getRow()
+    colSelected = getColumn()
+    checkTarget(rowSelected, colSelected)
+    displayBoard()
+    attempts = attempts - 1
