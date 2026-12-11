@@ -16,15 +16,19 @@ class symbols:
     EMPTY = "🟦"
 
 
+symbols.SHIP
 
 def displayBoard():
+    print(bcolors.OKBLUE + "|  |A|B|C|D|E|F|G|H|I|J|" + bcolors.ENDC)
     r = 0
     while r < 10:
         c = 0
+        print(f"{bcolors.OKBLUE}|{(r + 1):2d}|{bcolors.ENDC}", end="")
         while c < 10:
-            print(board[r][c], end = "")
+            print(board[r][c], end = "|")
             c = c + 1
-        print()
+        print("")
+        #print("__________________")
         r = r + 1
 
 def getRow():
