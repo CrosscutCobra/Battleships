@@ -36,6 +36,23 @@ def getRow():
         else:
             print("Error: Must be a letter from A to J")
 
+def getColumn():
+    colvalid = False
+    while colvalid == False:
+        col = int(input("Enter a column number (1 - 10) "))
+        if col <= 10 and col >= 1:
+            col = col - 1
+            colvalid = True
+        else:
+            print("Error: Must be a number from 1 to 10")
+    return col
+
+def checkTarget(r, c):
+    if board[r][c] == "S":
+        board[r][c] = "H"
+    elif board[r][c] == " ":
+        board[r][c] = "M"
+
 board = [["S", "S", " ", "S", " ", " ", "S", "S", "S", "S"],
          [" ", " ", " ", "S", " ", " ", " ", " ", " ", " "],
          ["S", " ", " ", "S", " ", "S", "S", "S", " ", "S"],
@@ -47,27 +64,8 @@ board = [["S", "S", " ", "S", " ", " ", "S", "S", "S", "S"],
 	     [" ", " ", " ", " ", " ", " ", " ", " ", " ", " "],
 	     [" ", " ", " ", " ", "S", "S", "S", "S", "S", "S"]]
 
-
-
-col = 0
-displayboard = False
-colvalid = False
-
+attempts = 20
 rowSelected = getRow()
-
-
-while colvalid == False:
-    col = int(input("Enter a column number (1 - 10) "))
-    if col <= 10 and col >= 1:
-        col = col - 1
-        colvalid = True
-    else:
-        print("Error: Must be a number from 1 to 10")
-	 
-if board[rowSelected][col] == "S":
-    board[rowSelected][col] = "H"
-elif board[rowSelected][col] == " ":
-    board[rowSelected][col] = "M"
-
-print()
+colSelected = getColumn()
+checkTarget(rowSelected, colSelected)
 displayBoard()
