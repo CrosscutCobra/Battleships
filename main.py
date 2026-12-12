@@ -18,14 +18,17 @@ class symbols:
 
 symbols.SHIP
 
+#print(f"{bcolors.OKBLUE}|{(r + 1):2d}|{bcolors.ENDC}", end="")
+
 def displayBoard():
-    print(bcolors.OKBLUE + "|  |A|B|C|D|E|F|G|H|I|J|" + bcolors.ENDC)
+    print(bcolors.OKBLUE + "| | 1| 2| 3| 4| 5| 6| 7| 8| 9|10|" + bcolors.ENDC)
     r = 0
+
     while r < 10:
         c = 0
-        print(f"{bcolors.OKBLUE}|{(r + 1):2d}|{bcolors.ENDC}", end="")
+        print(f"{bcolors.OKBLUE}|{chr(r + 97).upper()}|{bcolors.ENDC}", end="")
         while c < 10:
-            print(board[r][c], end = "|")
+            print(bcolors.WARNING + " " + board[r][c], end = "|" + bcolors.ENDC)
             c = c + 1
         print("")
         #print("__________________")
@@ -78,7 +81,7 @@ score = 0
 while remainingAttempts > 0:
     print("\033[H\033[J", end="")
     displayBoard()
-
+    print()
     rowSelected = getRow()
     colSelected = getColumn()
     hit = checkTarget(rowSelected, colSelected)
